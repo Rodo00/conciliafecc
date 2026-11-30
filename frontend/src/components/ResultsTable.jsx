@@ -21,8 +21,7 @@ export function ResultSummary({ registros, aprobados, faltantes, advertencias })
             </tr>
           ))}
           <tr className="total">
-            <td colSpan="2">Personas aprobadas</td>
-            <td>{aprobados}</td>
+            <td colSpan="3">Personas aprobadas: {aprobados}</td>
           </tr>
         </tbody>
       </table>

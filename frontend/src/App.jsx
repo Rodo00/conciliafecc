@@ -18,9 +18,9 @@ export default function App() {
       setResultado(result)
     } catch (err) {
       if (err instanceof Error) {
-        setError(err.message)
+        setError(err)
       } else {
-        setError('Error inesperado al conciliar los archivos.')
+        setError(new Error('Error inesperado al conciliar los archivos.'))
       }
     } finally {
       setCargando(false)
@@ -31,14 +31,21 @@ export default function App() {
     if (!resultado) {
       return
     }
+    const csvEscape = (value) => {
+      const text = String(value ?? '')
+      if (/[",;\n]/.test(text)) {
+        return `"${text.replace(/"/g, '""')}"`
+      }
+      return text
+    }
     const filas = ['Referencia,Aprobada,Faltantes,Duplicados,Inconsistencias']
     for (const persona of resultado.personas) {
       filas.push([
-        persona.referencia,
-        persona.aprobada ? 'Sí' : 'No',
-        persona.faltantes.join(';'),
-        persona.duplicados.join(';'),
-        persona.inconsistencias.join(';'),
+        csvEscape(persona.referencia),
+        csvEscape(persona.aprobada ? 'Sí' : 'No'),
+        csvEscape(persona.faltantes.join(';')),
+        csvEscape(persona.duplicados.join(';')),
+        csvEscape(persona.inconsistencias.join(';')),
       ].join(','))
     }
     const csv = filas.join('\n')
@@ -94,7 +101,7 @@ export default function App() {
         )}
       </main>
 
-      {error && <ErrorMessage mensaje={error} />}
+      {error && <ErrorMessage error={error} />}
     </div>
   )
 }

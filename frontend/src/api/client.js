@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api'
+const API_BASE = import.meta.env.VITE_API_URL || ''
 
 export const SOURCES = ['ura', 'biblioteca', 'no_adeudos']
 
@@ -46,13 +46,5 @@ export async function conciliar(archivos) {
     throw new ConciliationApiError(response.status, apiError)
   }
 
-  return await response.json()
-}
-
-export async function healthCheck() {
-  const response = await fetch(`${API_BASE}/health`)
-  if (!response.ok) {
-    throw new Error(`Error al consultar el estado del servicio: ${response.status}`)
-  }
   return await response.json()
 }
